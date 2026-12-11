@@ -10,9 +10,9 @@
     "Date bought": "5 Dec 2026"
   },
   "photos": [
-    { "src": "photos/front.jpg", "caption": "As bought — front" },
-    { "src": "photos/side.jpg", "caption": "As bought — rear three-quarter" },
-    { "src": "photos/rear.jpg", "caption": "As bought — rear" }
+    { "src": "photos/front.jpg", "caption": "For Sale Advert - Front" },
+    { "src": "photos/side.jpg", "caption": "For Sale Advert - Side" },
+    { "src": "photos/rear.jpg", "caption": "For Sale Advert - Rear" }
   ],
   "todo": {
     "Mechanical": [
