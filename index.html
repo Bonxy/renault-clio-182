@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clio 182 — FH04 FDC</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+<style>
+  :root { --bg:#0d0d0f; --card:#17171b; --line:#2a2a30; --text:#ececf0; --muted:#8d8d98; --accent:#ffcc00; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:24px 16px 64px; }
+  header { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:20px; }
+  h1 { margin:0; font-size:28px; letter-spacing:-.5px; }
+  .plate { background:var(--accent); color:#111; font-weight:800; padding:3px 10px; border-radius:4px; letter-spacing:1px; font-family:"Charles Wright","Arial Narrow",Arial,sans-serif; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin:32px 0 10px; }
+  h3 { font-size:15px; margin:16px 0 6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .gallery figure { margin:0; }
+  .gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; display:block; cursor:zoom-in; }
+  .gallery figcaption { color:var(--muted); font-size:12px; margin-top:4px; }
+  .specs { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .specs div span { display:block; color:var(--muted); font-size:12px; }
+  .specs div b { font-weight:600; }
+  .progress { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:4px 0 12px; }
+  .progress i { display:block; height:100%; background:var(--accent); }
+  ul.todo { list-style:none; padding:0; margin:0; }
+  ul.todo li { padding:4px 0; display:flex; gap:8px; }
+  ul.todo li.done { color:var(--muted); text-decoration:line-through; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  tfoot td { font-weight:700; border-bottom:none; }
+  .date { color:var(--muted); white-space:nowrap; width:110px; }
+  dialog { border:none; padding:0; background:transparent; max-width:95vw; }
+  dialog::backdrop { background:rgba(0,0,0,.85); }
+  dialog img { max-width:95vw; max-height:90vh; border-radius:8px; display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Clio Sport 182</h1><span class="plate" id="plate"></span></header>
+
+  <div class="gallery" id="gallery"></div>
+
+  <h2>The car</h2>
+  <div class="card specs" id="specs"></div>
+
+  <h2>To-do</h2>
+  <div class="cols" id="todo"></div>
+
+  <h2>Update log</h2>
+  <div class="card"><table id="log"></table></div>
+
+  <h2>Costs</h2>
+  <div class="card"><table id="costs"></table></div>
+</div>
+<dialog id="lightbox"><img alt=""></dialog>
+
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+const gbp = n => '£' + Number(n).toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0 });
+
+fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  document.getElementById('plate').textContent = d.car.Reg || '';
+
+  document.getElementById('gallery').innerHTML = d.photos.map(p =>
+    `<figure><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
+
+  document.getElementById('specs').innerHTML = Object.entries(d.car).map(([k, v]) =>
+    `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+
+  document.getElementById('todo').innerHTML = Object.entries(d.todo).map(([group, items]) => {
+    const done = items.filter(i => i.done).length;
+    const pct = items.length ? Math.round(done / items.length * 100) : 0;
+    return `<div class="card"><h3>${esc(group)} <small style="color:var(--muted);font-weight:400">${done}/${items.length}</small></h3>
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <ul class="todo">${items.map(i => `<li class="${i.done ? 'done' : ''}">${i.done ? '✅' : '⬜'} ${esc(i.item)}</li>`).join('')}</ul></div>`;
+  }).join('');
+
+  const log = [...d.log].sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('log').innerHTML = log.map(e =>
+    `<tr><td class="date">${fmtDate(e.date)}</td><td>${esc(e.text)}</td></tr>`).join('');
+
+  const costs = [...d.costs].sort((a, b) => b.date.localeCompare(a.date));
+  const total = costs.reduce((s, c) => s + Number(c.cost), 0);
+  document.getElementById('costs').innerHTML =
+    `<thead><tr><th>Date</th><th>Item</th><th class="num">Cost</th></tr></thead><tbody>` +
+    costs.map(c => `<tr><td class="date">${fmtDate(c.date)}</td><td>${esc(c.item)}</td><td class="num">${gbp(c.cost)}</td></tr>`).join('') +
+    `</tbody><tfoot><tr><td></td><td>Total</td><td class="num">${gbp(total)}</td></tr></tfoot>`;
+
+  const lb = document.getElementById('lightbox');
+  document.querySelectorAll('.gallery img').forEach(img => img.onclick = () => { lb.querySelector('img').src = img.src; lb.showModal(); });
+  lb.onclick = () => lb.close();
+});
+</script>
+</body>
+</html>

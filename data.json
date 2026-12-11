@@ -1,0 +1,46 @@
+{
+  "car": {
+    "Model": "Renault Clio Sport 182",
+    "Reg": "FH04 FDC",
+    "Year": "2004",
+    "Colour": "Black (BG 267)",
+    "Mileage at purchase": "111,191 miles",
+    "Price paid": "£2,650",
+    "Bought from": "Dereham, Norwich",
+    "Date bought": "5 Dec 2026"
+  },
+  "photos": [
+    { "src": "photos/front.jpg", "caption": "As bought — front" },
+    { "src": "photos/side.jpg", "caption": "As bought — rear three-quarter" },
+    { "src": "photos/rear.jpg", "caption": "As bought — rear" }
+  ],
+  "todo": {
+    "Mechanical": [
+      { "item": "Cam & aux belt", "done": false },
+      { "item": "Brake switch", "done": false },
+      { "item": "Gear shifter", "done": false }
+    ],
+    "Body & interior": [
+      { "item": "New exhaust mounts", "done": false },
+      { "item": "Polish headlights", "done": false },
+      { "item": "Fix driver's window & doorcard", "done": false },
+      { "item": "Boot pistons", "done": false },
+      { "item": "Spray rear bumper", "done": false },
+      { "item": "Spray passenger side corner", "done": false },
+      { "item": "Fix stone chips / paintwork", "done": false },
+      { "item": "Paint calipers", "done": false },
+      { "item": "Deep clean", "done": false },
+      { "item": "Leather polish front seats", "done": false }
+    ],
+    "Upgrades (wishlist)": [
+      { "item": "Cup spoiler", "done": false },
+      { "item": "Recaro Trendline seats", "done": false }
+    ]
+  },
+  "log": [
+    { "date": "2026-12-05", "text": "Bought from Dereham, Norwich for £2,650 at 111,191 miles." }
+  ],
+  "costs": [
+    { "date": "2026-12-05", "item": "Purchase", "cost": 2650 }
+  ]
+}
