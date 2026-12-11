@@ -12,11 +12,25 @@
   .wrap { max-width:960px; margin:0 auto; padding:24px 16px 64px; }
   header { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:20px; }
   h1 { margin:0; font-size:28px; letter-spacing:-.5px; }
-  .plate { background:var(--accent); color:#111; font-weight:800; padding:3px 10px; border-radius:4px; letter-spacing:1px; font-family:"Charles Wright","Arial Narrow",Arial,sans-serif; }
+  .plate { display:inline-flex; align-items:stretch; background:#f6c700; background:linear-gradient(180deg,#ffd83a,#f2c200); color:#111;
+           border:2px solid #111; border-radius:6px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.35); }
+  .plate .band { background:#00247d; color:#fff; font:700 11px/1 Arial,sans-serif; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding:4px 5px; letter-spacing:.5px; }
+  .plate .band::before { content:""; width:14px; height:9px; margin-bottom:auto; margin-top:1px;
+           background:linear-gradient(90deg,transparent 40%,#fff 40%,#fff 60%,transparent 60%),linear-gradient(0deg,transparent 35%,#fff 35%,#fff 65%,transparent 65%),#00247d;
+           box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); }
+  .plate .reg { font-family:"Charles Wright","UK Number Plate","Arial Narrow","Roboto Condensed",Arial,sans-serif; font-stretch:condensed;
+           font-weight:800; font-size:26px; line-height:1; letter-spacing:2px; padding:6px 12px 5px; white-space:pre; }
   h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin:32px 0 10px; }
   h3 { font-size:15px; margin:16px 0 6px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
-  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; margin-top:12px; }
+  @media (max-width:600px) {
+    .gallery { grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:6px; }
+    .gallery img { aspect-ratio:1; border-radius:8px; }
+    .gallery figcaption { display:none; }
+    .plate .reg { font-size:22px; }
+    .specs { grid-template-columns:1fr 1fr; }
+  }
   .gallery figure { margin:0; }
   .gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; display:block; cursor:zoom-in; }
   .gallery figcaption { color:var(--muted); font-size:12px; margin-top:4px; }
@@ -44,10 +58,9 @@
 <div class="wrap">
   <header><h1>Clio Sport 182</h1><span class="plate" id="plate"></span></header>
 
-  <div class="gallery" id="gallery"></div>
-
   <h2>The car</h2>
   <div class="card specs" id="specs"></div>
+  <div class="gallery" id="gallery"></div>
 
   <h2>To-do</h2>
   <div class="cols" id="todo"></div>
@@ -66,7 +79,7 @@ const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day
 const gbp = n => '£' + Number(n).toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0 });
 
 fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
-  document.getElementById('plate').textContent = d.car.Reg || '';
+  document.getElementById('plate').innerHTML = `<span class="band">UK</span><span class="reg">${esc(d.car.Reg || '')}</span>`;
 
   document.getElementById('gallery').innerHTML = d.photos.map(p =>
     `<figure><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
