@@ -35,6 +35,10 @@
     "Upgrades (wishlist)": [
       { "item": "Cup spoiler", "done": false },
       { "item": "Recaro Trendline seats", "done": false }
+    ],
+    "Nice to have": [
+      { "item": "Standard airbox & new filter", "done": false },
+      { "item": "Standard headunit", "done": false }
     ]
   },
   "log": [
