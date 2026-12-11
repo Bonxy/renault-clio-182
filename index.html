@@ -10,14 +10,11 @@
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
   .wrap { max-width:960px; margin:0 auto; padding:24px 16px 64px; }
-  header { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:20px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:nowrap; margin-bottom:20px; }
   h1 { margin:0; font-size:28px; letter-spacing:-.5px; }
   .plate { display:inline-flex; align-items:stretch; background:#f6c700; background:linear-gradient(180deg,#ffd83a,#f2c200); color:#111;
            border:2px solid #111; border-radius:6px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.35); }
-  .plate .band { background:#00247d; color:#fff; font:700 11px/1 Arial,sans-serif; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding:4px 5px; letter-spacing:.5px; }
-  .plate .band::before { content:""; width:14px; height:9px; margin-bottom:auto; margin-top:1px;
-           background:linear-gradient(90deg,transparent 40%,#fff 40%,#fff 60%,transparent 60%),linear-gradient(0deg,transparent 35%,#fff 35%,#fff 65%,transparent 65%),#00247d;
-           box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); }
+  .plate .band { background:#00247d; color:#fff; font:700 11px/1 Arial,sans-serif; display:flex; align-items:center; padding:0 5px; letter-spacing:.5px; }
   .plate .reg { font-family:"Charles Wright","UK Number Plate","Arial Narrow","Roboto Condensed",Arial,sans-serif; font-stretch:condensed;
            font-weight:800; font-size:26px; line-height:1; letter-spacing:2px; padding:6px 12px 5px; white-space:pre; }
   h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin:32px 0 10px; }
@@ -28,7 +25,8 @@
     .gallery { grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:6px; }
     .gallery img { aspect-ratio:1; border-radius:8px; }
     .gallery figcaption { display:none; }
-    .plate .reg { font-size:22px; }
+    h1 { font-size:22px; white-space:nowrap; }
+    .plate .reg { font-size:18px; padding:5px 8px 4px; letter-spacing:1.5px; }
     .specs { grid-template-columns:1fr 1fr; }
   }
   .gallery figure { margin:0; }
