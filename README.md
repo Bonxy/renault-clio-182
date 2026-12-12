@@ -42,4 +42,4 @@ The current list lives in `data.json` and shows on the page with progress bars.
 - **Mechanical:** cam & aux belt, brake switch, gear shifter
 - **Body & interior:** exhaust mounts, headlights, driver's window & doorcard, boot pistons, rear bumper, passenger side corner, stone chips, calipers, deep clean, leather seats
 - **Upgrades:** Cup spoiler, Recaro Trendline seats
-- **Nice to have:** standard airbox & new filter, standard headunit
+- **Nice to have:** OEM airbox & new filter, OEM headunit
