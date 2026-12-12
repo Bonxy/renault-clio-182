@@ -10,42 +10,122 @@
     "Date bought": "5 Dec 2026"
   },
   "photos": [
-    { "src": "photos/front.jpg", "caption": "For Sale Advert - Front" },
-    { "src": "photos/side.jpg", "caption": "For Sale Advert - Side" },
-    { "src": "photos/rear.jpg", "caption": "For Sale Advert - Rear" }
+    {
+      "src": "photos/front.jpg",
+      "caption": "For Sale Advert - Front"
+    },
+    {
+      "src": "photos/side.jpg",
+      "caption": "For Sale Advert - Side"
+    },
+    {
+      "src": "photos/rear.jpg",
+      "caption": "For Sale Advert - Rear"
+    }
   ],
   "todo": {
     "Mechanical": [
-      { "item": "Cam & aux belt", "done": false },
-      { "item": "Brake switch", "done": false },
-      { "item": "Gear shifter", "done": false }
+      {
+        "item": "Cam & aux belt",
+        "done": false
+      },
+      {
+        "item": "Brake switch",
+        "done": false
+      },
+      {
+        "item": "Gear shifter",
+        "done": false
+      }
     ],
     "Body & interior": [
-      { "item": "New exhaust mounts", "done": false },
-      { "item": "Polish headlights", "done": false },
-      { "item": "Fix driver's window & doorcard", "done": false },
-      { "item": "Boot pistons", "done": false },
-      { "item": "Spray rear bumper", "done": false },
-      { "item": "Spray passenger side corner", "done": false },
-      { "item": "Fix stone chips / paintwork", "done": false },
-      { "item": "Paint calipers", "done": false },
-      { "item": "Deep clean", "done": false },
-      { "item": "Leather polish front seats", "done": false }
+      {
+        "item": "New exhaust mounts",
+        "done": false
+      },
+      {
+        "item": "Polish headlights",
+        "done": false
+      },
+      {
+        "item": "Fix driver's window & doorcard",
+        "done": false
+      },
+      {
+        "item": "Boot pistons",
+        "done": false
+      },
+      {
+        "item": "Spray rear bumper",
+        "done": false
+      },
+      {
+        "item": "Spray passenger side corner",
+        "done": false
+      },
+      {
+        "item": "Fix stone chips / paintwork",
+        "done": false
+      },
+      {
+        "item": "Paint calipers",
+        "done": false
+      },
+      {
+        "item": "Deep clean",
+        "done": false
+      },
+      {
+        "item": "Leather polish front seats",
+        "done": false
+      }
     ],
     "Upgrades (wishlist)": [
-      { "item": "Cup spoiler", "done": false },
-      { "item": "Recaro Trendline seats", "done": false }
+      {
+        "item": "Cup spoiler",
+        "done": false
+      },
+      {
+        "item": "Recaro Trendline seats",
+        "done": false
+      }
     ],
     "Nice to have": [
-      { "item": "OEM airbox & new filter", "done": false },
-      { "item": "OEM headunit", "done": false },
-      { "item": "New front grille", "done": false }
+      {
+        "item": "OEM airbox & new filter",
+        "done": false
+      },
+      {
+        "item": "OEM headunit",
+        "done": false
+      },
+      {
+        "item": "New front grille",
+        "done": false
+      },
+      {
+        "item": "KAM Racing road brake kit (front)",
+        "url": "https://www.kamracing.co.uk/road-brake-kit-front-renault-clio-mk2-rs-172-182.html",
+        "done": false
+      },
+      {
+        "item": "Pure Motorsport stub axle spacer kit",
+        "url": "https://www.kamracing.co.uk/pure-motorsport-stub-axle-spacer-kit-renault-clio-mk2-renaultsport.html",
+        "done": false
+      }
     ]
   },
   "log": [
-    { "date": "2026-12-05", "text": "Bought from Dereham, Norwich for £2,650 at 111,191 miles." }
+    {
+      "date": "2026-12-05",
+      "text": "Bought from Dereham, Norwich for £2,650 at 111,191 miles."
+    }
   ],
   "costs": [
-    { "date": "2026-12-05", "item": "Purchase", "cost": 2650 }
+    {
+      "date": "2026-12-05",
+      "item": "Purchase",
+      "cost": 2650
+    }
   ]
 }

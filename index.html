@@ -39,6 +39,7 @@
   .progress i { display:block; height:100%; background:var(--accent); }
   ul.todo { list-style:none; padding:0; margin:0; }
   ul.todo li { padding:4px 0; display:flex; gap:8px; }
+  ul.todo a { color:var(--text); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px; }
   ul.todo li.done { color:var(--muted); text-decoration:line-through; }
   .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
   table { width:100%; border-collapse:collapse; }
@@ -90,7 +91,7 @@ fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
     const pct = items.length ? Math.round(done / items.length * 100) : 0;
     return `<div class="card"><h3>${esc(group)} <small style="color:var(--muted);font-weight:400">${done}/${items.length}</small></h3>
       <div class="progress"><i style="width:${pct}%"></i></div>
-      <ul class="todo">${items.map(i => `<li class="${i.done ? 'done' : ''}">${i.done ? '✅' : '⬜'} ${esc(i.item)}</li>`).join('')}</ul></div>`;
+      <ul class="todo">${items.map(i => `<li class="${i.done ? 'done' : ''}">${i.done ? '✅' : '⬜'}${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.item)}</a>` : esc(i.item)}</li>`).join('')}</ul></div>`;
   }).join('');
 
   const log = [...d.log].sort((a, b) => b.date.localeCompare(a.date));
