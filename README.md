@@ -47,4 +47,4 @@ The current list lives in `data.json` and shows on the page with progress bars.
 - **Mechanical:** cam & aux belt, brake switch, gear shifter
 - **Body & interior:** exhaust mounts, headlights, driver's window & doorcard, boot pistons, rear bumper, passenger side corner, stone chips, calipers, deep clean, leather seats
 - **Upgrades:** Cup spoiler, Recaro Trendline seats
-- **Nice to have:** OEM airbox & new filter, OEM headunit, new front grille, KAM Racing front road brake kit, Pure Motorsport stub axle spacer kit, Xcarlink Bluetooth interface
+- **Nice to have:** OEM airbox & new filter, OEM headunit, new front grille, KAM Racing front road brake kit, Pure Motorsport stub axle spacer kit, Xcarlink Bluetooth interface, engine mounts
