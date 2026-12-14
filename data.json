@@ -132,5 +132,11 @@
       "item": "Purchase",
       "cost": 2650
     }
+  ],
+  "notes": [
+    {
+      "topic": "Engine mount bolts",
+      "note": "M10 x 50mm"
+    }
   ]
 }

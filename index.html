@@ -64,6 +64,9 @@
   <h2>To-do</h2>
   <div class="cols" id="todo"></div>
 
+  <h2>Parts &amp; notes</h2>
+  <div class="card"><table id="notes"></table></div>
+
   <h2>Update log</h2>
   <div class="card"><table id="log"></table></div>
 
@@ -93,6 +96,9 @@ fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
       <div class="progress"><i style="width:${pct}%"></i></div>
       <ul class="todo">${items.map(i => `<li class="${i.done ? 'done' : ''}">${i.done ? '✅' : '⬜'}${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.item)}</a>` : esc(i.item)}</li>`).join('')}</ul></div>`;
   }).join('');
+
+  document.getElementById('notes').innerHTML = (d.notes || []).map(n =>
+    `<tr><td class="date" style="width:auto;color:var(--text);font-weight:600">${esc(n.topic)}</td><td>${esc(n.note)}</td></tr>`).join('');
 
   const log = [...d.log].sort((a, b) => b.date.localeCompare(a.date));
   document.getElementById('log').innerHTML = log.map(e =>

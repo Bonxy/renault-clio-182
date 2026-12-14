@@ -11,7 +11,7 @@ The site is a single static page with no build step.
 | File | What it is |
 |---|---|
 | `index.html` | The page. It reads `data.json` and renders everything from it. |
-| `data.json` | All the content: car details, photos, to-do lists, the update log and costs. |
+| `data.json` | All the content: car details, photos, to-do lists, parts notes, the update log and costs. |
 | `photos/` | Car photos referenced from `data.json`. |
 
 ## Updating it
@@ -28,6 +28,11 @@ Everything is edited in `data.json`; you never need to touch `index.html`.
 **Add a cost** (the total is added up on the page):
 ```json
 { "date": "2026-12-20", "item": "Cambelt kit + water pump", "cost": 185.50 }
+```
+
+**Add a parts note** (bolt sizes, part numbers, torque figures):
+```json
+{ "topic": "Engine mount bolts", "note": "M10 x 50mm" }
 ```
 
 **Add a photo:** put the file in `photos/`, then add it to `photos` in `data.json`:
